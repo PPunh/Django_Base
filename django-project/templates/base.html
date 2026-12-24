@@ -23,10 +23,6 @@
             <link href="{% static 'css/w3/w3-theme-blue.css' %}" rel="stylesheet">
         {% endif %}
 
-        {% comment %} your own Custom CSS {% endcomment %}
-        <link rel="stylesheet" href="{% static 'css/users.css' %}">
-        <link rel="stylesheet" href="{% static 'css/custom.css' %}">
-
         {% block css %}{% endblock %}
 
         {% comment %} Lao Font libs {% endcomment %}
@@ -37,39 +33,70 @@
 
         {% block extra_css %}{% endblock %}
     </head>
-    <body class="lao-noto" style="margin-top: 100px; height: 100vh;">
+    <body class="lao-noto">
         {% comment %} Top Navigation {% endcomment %}
         {% block navigation_top %}
             {% if user.is_authenticated %}
-                {% include 'navigation_top.html' %}
+                <div class="w3-top">
+                    {% include 'navigation_top.html' %}
+                </div>
             {% endif %}
         {% endblock %}
 
-        {% comment %} Hero {% endcomment %}
-        {% block hero %}
+        {% comment %} Side Navigation {% endcomment %}
+        {% block side_nav %}
+            {% if user.is_authenticated %}
+                <nav class="w3-sidebar w3-bar-block w3-collapse w3-white w3-card" style="width:240px; top:56px;" id="siteNav">
+                    {% include 'users/components/nav/side_nav.html' %}
+                </nav>
+            {% endif %}
         {% endblock %}
 
-        {% comment %} left Navigation {% endcomment %}
-        {% block navigation_left %}
-        {% endblock %}
+        {% comment %} Overlay Sidebar {% endcomment %}
+        {% if user.is_authenticated %}
+            <div class="w3-overlay w3-hide-large w3-animate-opacity" onclick="w3_close()" style="cursor:pointer" id="myOverlay"></div>
+        {% endif %}
 
-        {% comment %} Main content of the page {% endcomment %}
-        {% block main-content %}
-        {% endblock %}
+        {% comment %} Main Content {% endcomment %}
+        <div class="w3-main" style="{% if user.is_authenticated %}margin-left:240px;{% endif %} padding-top:56px;">
+            {% block hero %}{% endblock %}
 
-        {% comment %} page footer {% endcomment %}
-        {% block footer %}
-        {% endblock %}
+            <div class="w3-container w3-padding-16">
+                {% block main-content %}{% endblock %}
+            </div>
+
+            {% block footer %}{% endblock %}
+        </div>
 
         {% comment %} Main JS libs {% endcomment %}
         <script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-        <script src="{% static 'js/navigation_top.js' %}"></script>
         <script src="{% static 'js/root_js.js' %}"></script>
-        
+        <script>
+            function w3_open() {
+                const nav = document.getElementById("siteNav");
+                const overlay = document.getElementById("myOverlay");
+                if (!nav) return;
+                if (nav.style.display === "block") {
+                    nav.style.display = "none";
+                    if (overlay) overlay.style.display = "none";
+                } else {
+                    nav.style.display = "block";
+                    if (overlay) overlay.style.display = "block";
+                }
+            }
+
+            function w3_close() {
+                const nav = document.getElementById("siteNav");
+                const overlay = document.getElementById("myOverlay");
+                if (nav) nav.style.display = "none";
+                if (overlay) overlay.style.display = "none";
+            }
+        </script>
+
         {% comment %} additional JS libs {% endcomment %}
-        {% block js %}
-        {% endblock %}
+        {% block js %}{% endblock %}
+
         {% comment %} Toast Message Here {% endcomment %}
         {% include 'partial/toast_messages.html' %}
 
