@@ -47,7 +47,7 @@
         {% comment %} Side Navigation {% endcomment %}
         {% block side_nav %}
             {% if user.is_authenticated %}
-                <nav class="w3-sidebar w3-bar-block w3-collapse w3-white w3-card" style="width:240px; top:56px;" id="siteNav">
+                <nav class="w3-sidebar w3-bar-block w3-collapse w3-white w3-card" style="width:240px; top:60px;" id="siteNav">
                     {% include 'users/components/nav/side_nav.html' %}
                 </nav>
             {% endif %}
@@ -59,7 +59,7 @@
         {% endif %}
 
         {% comment %} Main Content {% endcomment %}
-        <div class="w3-main" style="{% if user.is_authenticated %}margin-left:240px;{% endif %} padding-top:56px;">
+        <div class="w3-main" style="{% if user.is_authenticated %}margin-left:240px;{% endif %} padding-top:60px;">
             {% block hero %}{% endblock %}
 
             <div class="w3-container w3-padding-16">
