@@ -32,7 +32,7 @@ logger = logging.getLogger(__name__)
 class Login(LoginView):
     '''user login using class base view (CBV)'''
 
-    form_class = AuthenticationForm
+    form_class = forms.LoginForm
     template_name = 'users/login.html'
     redirect_authenticated_user = True
 
@@ -58,7 +58,7 @@ class Login(LoginView):
         return super().form_valid(form)
 
     def form_invalid(self, form):
-        messages.error(self.request, 'Username / Email / Phone number / Password is required')
+        messages.error(self.request, 'Invalid email or password.')
         return super().form_invalid(form)  # Re-render the form with errors message
 
 @method_decorator(
@@ -162,15 +162,12 @@ class SuperUserCreation(FormView):
         user_form = forms.SuperUserCreationForm(request.POST)
 
         if user_form.is_valid():
-            # Use create_user() which handles password hashing correctly
-            models.User.objects.create_user(
-                username=user_form.cleaned_data["username"],
+            # create_superuser() handles password hashing and role/status defaults.
+            models.User.objects.create_superuser(
                 email=user_form.cleaned_data["email"],
-                phone_number=user_form.cleaned_data["phone_number"],
                 password=user_form.cleaned_data["password1"],
-                is_superuser=True,
-                is_staff=True,
-                is_active=True
+                status=models.User.Status.ACTIVE,
+                role=models.User.Role.ADMIN,
             )
 
             return redirect(self.get_success_url())

@@ -24,20 +24,12 @@
             </h3>
 
             <div class="w3-row-padding">
-                <div class="w3-col l6 m6 s12 w3-margin-bottom">
-                    <label class="w3-text-grey"><i class="fa fa-user"></i> Username</label>
-                    {% render_field user_form.username class="w3-input w3-border w3-round" placeholder="e.g. admin_main" %}
-                </div>
-                <div class="w3-col l6 m6 s12 w3-margin-bottom">
+                <div class="w3-col s12 w3-margin-bottom">
                     <label class="w3-text-grey"><i class="fa fa-envelope"></i> Email Address</label>
-                    {% render_field user_form.email class="w3-input w3-border w3-round" placeholder="admin@company.com" %}
-                </div>
-            </div>
-
-            <div class="w3-row-padding">
-                <div class="w3-col l12 m12 s12 w3-margin-bottom">
-                    <label class="w3-text-grey"><i class="fa fa-phone"></i> Phone Number</label>
-                    {% render_field user_form.phone_number class="w3-input w3-border w3-round" placeholder="+856 20..." %}
+                    {% render_field user_form.email class="w3-input w3-border w3-round" placeholder="admin@company.com" type="email" %}
+                    {% if user_form.email.errors %}
+                        <small class="w3-text-red">{{ user_form.email.errors|striptags }}</small>
+                    {% endif %}
                 </div>
             </div>
 

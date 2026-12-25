@@ -1,33 +1,84 @@
 # coding=utf-8
 from django.contrib import admin
-from django.utils import timezone
-#from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.utils.translation import gettext_lazy as _
 
 from . import models
-from . import forms
+from .forms import CustomUserChangeForm, CustomUserForm
 
 
 class ProfileAdmin(admin.ModelAdmin):
     model = models.Profile
 
 
-class ProfileInline(admin.StackedInline):  # Or admin.TabularInline for a more compact view
+class ProfileInline(admin.StackedInline):
     model = models.Profile
-    can_delete = False  # Prevent deleting the profile directly from the user admin
+    can_delete = False
 
 
 @admin.register(models.User)
-class UserAdmin(admin.ModelAdmin):
+class UserAdmin(BaseUserAdmin):
     model = models.User
+    form = CustomUserChangeForm
+    add_form = CustomUserForm
     inlines = (ProfileInline,)
+    readonly_fields = ('is_active',)
 
-    def display_modified(self, obj): # display modified in local time
-        return timezone.localtime(obj.date_modified).strftime('%Y-%m-%d %H:%M')
+    list_display = (
+        'email',
+        'status',
+        'role',
+        'is_active',
+        'is_staff',
+    )
+    list_filter = (
+        'status',
+        'role',
+        'is_active',
+        'is_staff',
+        'is_superuser',
+    )
+    search_fields = ('email', 'first_name', 'last_name')
+    ordering = ('email',)
 
-    display_modified.short_description = "Modified" #Set the column header
+    fieldsets = (
+        (None, {
+            'fields': ('email', 'password'),
+        }),
+        (_('Personal info'), {
+            'fields': ('first_name', 'last_name'),
+        }),
+        (_('Account status'), {
+            'fields': ('status', 'is_active'),
+        }),
+        (_('Role and permissions'), {
+            'fields': (
+                'role',
+                'is_staff',
+                'is_superuser',
+                'groups',
+                'user_permissions',
+            ),
+        }),
+        (_('Important dates'), {
+            'fields': ('last_login', 'date_joined'),
+        }),
+    )
 
-    list_display = ('username', 'email', 'first_name', 'last_name', 'phone_number',
-                    'display_modified','modified_by')
+    add_fieldsets = (
+        (None, {
+            'classes': ('wide',),
+            'fields': (
+                'email',
+                'status',
+                'role',
+                'is_staff',
+                'is_superuser',
+                'password1',
+                'password2',
+            ),
+        }),
+    )
 
 
-admin.site.register(models.Profile)
+admin.site.register(models.Profile, ProfileAdmin)

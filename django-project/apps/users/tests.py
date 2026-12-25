@@ -17,14 +17,12 @@ class ThemeTestCase(TestCase):
         cache.clear()
         self.factory = RequestFactory()
         self.user = User.objects.create_user(
-            username='theme_tester',
             email='theme_tester@example.com',
             password='secret12345',
         )
-        self.profile = Profile.objects.create(
-            user=self.user,
-            theme_color=Profile.THEME_DARK,
-        )
+        self.profile = self.user.profile
+        self.profile.theme_color = Profile.THEME_DARK
+        self.profile.save(update_fields=['theme_color'])
 
     def test_profile_has_only_blue_and_dark_choices(self):
         choices = [value for value, _label in Profile.COLOR_CHOICES]
@@ -142,3 +140,102 @@ class ThemeTestCase(TestCase):
         self.assertContains(response, 'data-theme="dark"')
         self.assertContains(response, 'w3-theme-dark.css')
         self.assertContains(response, reverse('users:set_theme'))
+
+
+class EmailOnlyAuthTestCase(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_login_page_uses_email_only(self):
+        User.objects.create_superuser(
+            email='siteadmin@example.com',
+            password='secret12345',
+        )
+        response = self.client.get(reverse('users:login'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="email"')
+        self.assertContains(response, 'type="email"')
+        self.assertNotContains(response, 'name="username"')
+        self.assertNotContains(response, 'Phone')
+
+    def test_login_with_email_and_password(self):
+        user = User.objects.create_user(
+            email='member@example.com',
+            password='secret12345',
+        )
+
+        response = self.client.post(
+            reverse('users:login'),
+            {'email': 'member@example.com', 'password': 'secret12345'},
+        )
+
+        self.assertRedirects(
+            response,
+            reverse('users:home'),
+            fetch_redirect_response=False,
+        )
+        self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
+
+    def test_login_is_case_insensitive_for_email(self):
+        User.objects.create_user(
+            email='member@example.com',
+            password='secret12345',
+        )
+
+        response = self.client.post(
+            reverse('users:login'),
+            {'email': 'MEMBER@example.com', 'password': 'secret12345'},
+        )
+
+        self.assertRedirects(
+            response,
+            reverse('users:home'),
+            fetch_redirect_response=False,
+        )
+
+    def test_suspended_user_cannot_login(self):
+        User.objects.create_user(
+            email='suspended@example.com',
+            password='secret12345',
+            status=User.Status.SUSPENDED,
+        )
+
+        response = self.client.post(
+            reverse('users:login'),
+            {'email': 'suspended@example.com', 'password': 'secret12345'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_create_first_superuser_with_email_only(self):
+        response = self.client.post(
+            reverse('users:create_super'),
+            {
+                'email': 'admin@example.com',
+                'password1': 'VerySecret12345',
+                'password2': 'VerySecret12345',
+            },
+        )
+
+        self.assertRedirects(
+            response,
+            reverse('users:login'),
+            fetch_redirect_response=False,
+        )
+        superuser = User.objects.get(email='admin@example.com')
+        self.assertTrue(superuser.is_superuser)
+        self.assertTrue(superuser.is_staff)
+        self.assertTrue(superuser.is_active)
+        self.assertEqual(superuser.role, User.Role.ADMIN)
+        self.assertEqual(superuser.status, User.Status.ACTIVE)
+
+    def test_createsuperuser_template_has_no_username_or_phone(self):
+        response = self.client.get(reverse('users:create_super'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="email"')
+        self.assertNotContains(response, 'name="username"')
+        self.assertNotContains(response, 'Username')
+        self.assertNotContains(response, 'Phone')

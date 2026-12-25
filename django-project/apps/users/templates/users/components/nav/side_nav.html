@@ -72,11 +72,11 @@
                 <div
                     class="w3-circle w3-theme w3-center"
                     style="width: 38px; height: 38px; line-height: 38px; font-weight: 700; flex-shrink: 0;">
-                    {{ user.username|slice:":1"|upper }}
+                    {{ user.email|slice:":1"|upper }}
                 </div>
                 <div style="overflow: hidden; min-width: 0;">
                     <div class="w3-small" style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                        {{ user.get_full_name|default:user.username }}
+                        {{ user.get_full_name|default:user.email }}
                     </div>
                     <div class="w3-tiny w3-text-grey">
                         {% if user.is_superuser %}
