@@ -1,0 +1,210 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 09:50+0700\n"
+"PO-Revision-Date: 2026-12-25 09:51+0700\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Lao\n"
+"Language: lo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/common/mixins.py:138 apps/common/mixins.py:315
+#, python-brace-format
+msgid "Model string '{model_config}' must be in format 'app_name.ModelName'"
+msgstr "ຂໍ້ຄວາມລະບຸໂມເດວ '{model_config}' ຕ້ອງຢູ່ໃນຮູບແບບ 'app_name.ModelName'"
+
+#: apps/common/models.py:13
+msgid "Phongsaly"
+msgstr "ຜົ້ງສາລີ"
+
+#: apps/common/models.py:14
+msgid "Luangnamtha"
+msgstr "ຫຼວງນ້ຳທາ"
+
+#: apps/common/models.py:15
+msgid "Borkeo"
+msgstr "ບໍ່ແກ້ວ"
+
+#: apps/common/models.py:16
+msgid "Oudomxay"
+msgstr "ອຸດົມໄຊ"
+
+#: apps/common/models.py:17
+msgid "Xayaburi"
+msgstr "ໄຊຍະບູລີ"
+
+#: apps/common/models.py:18
+msgid "Luangprabang"
+msgstr "ຫຼວງພະບາງ"
+
+#: apps/common/models.py:19
+msgid "Houaphan"
+msgstr "ຫົວພັນ"
+
+#: apps/common/models.py:20
+msgid "Xiangkhouang"
+msgstr "ຊຽງຂວາງ"
+
+#: apps/common/models.py:21
+msgid "Vientiane Province"
+msgstr "ແຂວງວຽງຈັນ"
+
+#: apps/common/models.py:22
+msgid "Vientiane Capital"
+msgstr "ນະຄອນຫຼວງວຽງຈັນ"
+
+#: apps/common/models.py:23
+msgid "Xaisomboun"
+msgstr "ໄຊສົມບູນ"
+
+#: apps/common/models.py:24
+msgid "Borlikhamxai"
+msgstr "ບໍລິຄຳໄຊ"
+
+#: apps/common/models.py:25
+msgid "Khammouan"
+msgstr "ຄຳມ່ວນ"
+
+#: apps/common/models.py:26
+msgid "Salavan"
+msgstr "ສາລະວັນ"
+
+#: apps/common/models.py:27
+msgid "Champasak"
+msgstr "ຈຳປາສັກ"
+
+#: apps/common/models.py:28
+msgid "Attapeu"
+msgstr "ອັດຕະປື"
+
+#: apps/common/models.py:33 apps/common/models.py:36 apps/common/models.py:86
+msgid "Province"
+msgstr "ແຂວງ"
+
+#: apps/common/models.py:37
+msgid "Provinces"
+msgstr "ແຂວງ"
+
+#: apps/common/models.py:47
+msgid "Profile Picture"
+msgstr "ຮູບໂປຣໄຟລ໌"
+
+#: apps/common/models.py:71
+msgid "Name"
+msgstr "ຊື່"
+
+#: apps/common/models.py:72
+msgid "Surname"
+msgstr "ນາມສະກຸນ"
+
+#: apps/common/models.py:75
+msgid "Phone number must be exactly 8 digits"
+msgstr "ເບີໂທລະສັບຕ້ອງມີ 8 ຕົວເລກເທົ່ານັ້ນ"
+
+#: apps/common/models.py:80
+msgid "Phone Number"
+msgstr "ເບີໂທລະສັບ"
+
+#: apps/common/models.py:82
+msgid "Address"
+msgstr "ທີ່ຢູ່"
+
+#: apps/common/models.py:91 apps/common/models.py:92
+msgid "Personal Information"
+msgstr "ຂໍ້ມູນສ່ວນຕົວ"
+
+#: apps/common/models.py:99 apps/common/models.py:100 apps/common/models.py:101
+msgid "Document"
+msgstr "ເອກະສານ"
+
+#: apps/common/models.py:131
+#, python-brace-format
+msgid "File {name} size exceeds the limit of 50MB"
+msgstr "ຂະໜາດຂອງໄຟລ໌ {name} ເກີນກຳນົດ 50MB"
+
+#: apps/common/models.py:158
+msgid "Created By"
+msgstr "ສ້າງໂດຍ"
+
+#: apps/common/models.py:163
+msgid "Created Date"
+msgstr "ວັນທີສ້າງ"
+
+#: apps/common/models.py:170
+msgid "Modified By"
+msgstr "ແກ້ໄຂໂດຍ"
+
+#: apps/common/models.py:175
+msgid "Modified Date"
+msgstr "ວັນທີແກ້ໄຂ"
+
+#: apps/common/models.py:211
+msgid "Code"
+msgstr "ລະຫັດ"
+
+#: apps/members/models.py:11
+msgid "Member Info"
+msgstr "ຂໍ້ມູນສະມາຊິກ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:13
+#: apps/users/templates/users/components/nav/side_nav.html:17
+msgid "MENU"
+msgstr "ເມນູ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:24
+#: templates/navigation_top.html:40
+msgid "Home"
+msgstr "ໜ້າຫຼັກ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:31
+msgid "My Profile"
+msgstr "ໂປຣໄຟລ໌ຂອງຂ້ອຍ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:38
+msgid "Change Password"
+msgstr "ປ່ຽນລະຫັດຜ່ານ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:43
+msgid "ADMIN CONTROL"
+msgstr "ການຄວບຄຸມຂອງຜູ້ດູແລລະບົບ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:50
+msgid "User Management"
+msgstr "ຈັດການຜູ້ໃຊ້"
+
+#: apps/users/templates/users/components/nav/side_nav.html:57
+msgid "Django Admin"
+msgstr "Django Admin"
+
+#: apps/users/templates/users/components/nav/side_nav.html:76
+msgid "Administrator"
+msgstr "ຜູ້ດູແລລະບົບ"
+
+#: apps/users/templates/users/components/nav/side_nav.html:78
+msgid "User"
+msgstr "ຜູ້ໃຊ້"
+
+#: settings.py:212
+msgid "English"
+msgstr "ອັງກິດ"
+
+#: settings.py:213
+msgid "Lao"
+msgstr "ລາວ"
+
+#: templates/navigation_top.html:28
+msgid "TOP VALUE SERVICE"
+msgstr "ທ໊ອບວາລູ ເຊີວິດ ຈຳກັດຜູ້ດຽວ"
+
+#: templates/navigation_top.html:47
+msgid "Users"
+msgstr "ຜູ້ໃຊ້"

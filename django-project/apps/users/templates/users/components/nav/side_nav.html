@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <div style="display: flex; flex-direction: column; height: calc(100vh - 56px); padding: 12px; gap: 12px;">
     <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;">
         <div class="w3-container w3-padding w3-theme-l5 w3-round-large w3-hide-large" style="border: 1px solid #e2e8f0; margin-bottom: 4px;">
@@ -9,51 +10,51 @@
                 aria-label="Close Menu">
                 &times;
             </button>
-            <span class="w3-small" style="font-weight: 700;">MENU</span>
+            <span class="w3-small" style="font-weight: 700;">{% trans "MENU" %}</span>
         </div>
 
         <div class="w3-padding-small w3-text-grey w3-small" style="font-weight: 700;">
-            MENU
+            {% trans "MENU" %}
         </div>
 
         <a
             href="{% url 'users:home' %}"
             class="w3-bar-item w3-button w3-padding w3-round-large w3-hover-theme {% if request.resolver_match.url_name == 'home' %}w3-theme-l4 w3-text-theme{% endif %}">
             <i class="fa-solid fa-house w3-margin-right" style="width: 18px;"></i>
-            Home
+            {% trans "Home" %}
         </a>
 
         <a
             href="#"
             class="w3-bar-item w3-button w3-padding w3-round-large w3-hover-theme">
             <i class="fa-solid fa-id-card w3-margin-right" style="width: 18px;"></i>
-            My Profile
+            {% trans "My Profile" %}
         </a>
 
         <a
             href="#"
             class="w3-bar-item w3-button w3-padding w3-round-large w3-hover-theme">
             <i class="fa-solid fa-key w3-margin-right" style="width: 18px;"></i>
-            Change Password
+            {% trans "Change Password" %}
         </a>
 
         {% if user.is_authenticated and user.is_superuser %}
             <div class="w3-padding-small w3-text-grey w3-small" style="margin-top: 8px; font-weight: 700; border-top: 1px solid #f1f5f9;">
-                ADMIN CONTROL
+                {% trans "ADMIN CONTROL" %}
             </div>
 
             <a
                 href="#"
                 class="w3-bar-item w3-button w3-padding w3-round-large w3-hover-theme">
                 <i class="fa-solid fa-users w3-text-blue w3-margin-right" style="width: 18px;"></i>
-                User Management
+                {% trans "User Management" %}
             </a>
 
             <a
                 href="{% url 'admin:index' %}"
                 class="w3-bar-item w3-button w3-padding w3-round-large w3-hover-theme">
                 <i class="fa-solid fa-gears w3-text-indigo w3-margin-right" style="width: 18px;"></i>
-                Django Admin
+                {% trans "Django Admin" %}
             </a>
         {% endif %}
     </div>
@@ -72,9 +73,9 @@
                     </div>
                     <div class="w3-tiny w3-text-grey">
                         {% if user.is_superuser %}
-                            Administrator
+                            {% trans "Administrator" %}
                         {% else %}
-                            User
+                            {% trans "User" %}
                         {% endif %}
                     </div>
                 </div>

@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <div
     class="w3-bar w3-white w3-card"
     id="myNavbar"
@@ -22,8 +23,10 @@
             class="w3-theme-l5 w3-round-large"
             style="height: 38px; padding: 2px;">
         <span
-            class="lao-noto w3-margin-left w3-hide-small w3-text-theme">
-            TOP VALUE SERVICE
+            class="lao-noto w3-margin-left w3-hide-small w3-text-theme w3-large">
+            <strong>
+              {% trans "TOP VALUE SERVICE" %}
+            </strong>
         </span>
     </a>
 
@@ -34,15 +37,18 @@
             href="{% url 'users:home' %}"
             class="w3-button w3-round-large w3-hover-theme {% if request.resolver_match.url_name == 'home' %}w3-theme-l4 w3-text-theme{% else %}w3-theme-l5{% endif %}">
             <i class="fa-solid fa-house w3-margin-right"></i>
-            <span>Home</span>
+            <span>{% trans "Home" %}</span>
         </a>
 
         <a
             href="{% url 'users:home' %}"
             class="w3-button w3-round-large w3-hover-theme {% if request.resolver_match.url_name == 'home' %}w3-theme-l4 w3-text-theme{% else %}w3-theme-l5{% endif %}">
             <i class="fa-solid fa-users w3-margin-right"></i>
-            <span>Users</span>
+            <span>{% trans "Users" %}</span>
         </a>
+
+        <!-- Language Switcher -->
+        {% include 'components/lang_switcher.html' %}
 
         <!-- Logout -->
         <a

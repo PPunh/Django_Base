@@ -13,6 +13,7 @@ import os, sys
 import secrets
 from pathlib import Path
 from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -86,6 +87,8 @@ INSTALLED_APPS = [
     # custom apps
     # usage: apps.app_name
     'apps.users', # custom users app, extending the default built-in Django Auth
+    'apps.common',
+    'apps.members',
 ]
 
 AUTH_USER_MODEL = 'users.User'
@@ -206,13 +209,14 @@ LANGUAGE_CODE = 'en'
 
 # AVAILABLE LANGUAGES
 LANGUAGES = [
-    ('en', 'English'),
+    ('en', _('English')),
+    ('lo', _('Lao'))
 ]
 
 # LOCALE PATHS
-# LOCALE_PATHS = [
-#     BASE_DIR / 'locale',
-# ]
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
 
 
 # j: Day of the month without leading zeros (1 to 31)
@@ -228,6 +232,9 @@ TIME_ZONE = 'Asia/Vientiane'
 
 # Django Language cookie
 LANGUAGE_COOKIE_NAME = 'django_language'
+LANGUAGE_COOKIE_AGE = 86400 * 30
+LANGUAGE_COOKIE_HTTPONLY = False
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
 
 # Django's internationalization (i18n) framework for multilingual development
 USE_I18N = True
