@@ -11,6 +11,10 @@
 
         <div class="w3-padding-32 w3-white">
 
+            <div style="display: flex; justify-content: flex-end; padding: 0 16px;">
+                {% include 'components/theme_switcher.html' %}
+            </div>
+
             <form method="post" class="w3-container w3-center">
                 {% csrf_token %}
 

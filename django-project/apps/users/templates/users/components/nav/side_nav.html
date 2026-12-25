@@ -2,7 +2,7 @@
 {% load i18n %}
 <div style="display: flex; flex-direction: column; height: calc(100vh - 56px); padding: 12px; gap: 12px;">
     <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;">
-        <div class="w3-container w3-padding w3-theme-l5 w3-round-large w3-hide-large" style="border: 1px solid #e2e8f0; margin-bottom: 4px;">
+        <div class="w3-container w3-padding w3-theme-l5 w3-round-large w3-hide-large" style="border: 1px solid var(--border-color); margin-bottom: 4px;">
             <button
                 type="button"
                 class="w3-button w3-right w3-large w3-padding-small w3-round-large"
@@ -39,7 +39,7 @@
         </a>
 
         {% if user.is_authenticated and user.is_superuser %}
-            <div class="w3-padding-small w3-text-grey w3-small" style="margin-top: 8px; font-weight: 700; border-top: 1px solid #f1f5f9;">
+            <div class="w3-padding-small w3-text-grey w3-small" style="margin-top: 8px; font-weight: 700; border-top: 1px solid var(--border-color);">
                 {% trans "ADMIN CONTROL" %}
             </div>
 
@@ -59,8 +59,15 @@
         {% endif %}
     </div>
 
+    <div class="w3-padding-small w3-round-large w3-theme-l5" style="border: 1px solid var(--border-color);">
+        <div class="w3-margin-bottom w3-flex" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <span class="w3-small w3-text-grey" style="font-weight: 700;">{% trans "Theme" %}</span>
+            {% include 'components/theme_switcher.html' %}
+        </div>
+    </div>
+
     {% if user.is_authenticated %}
-        <div class="w3-theme-l5 w3-round-large" style="margin-top: auto; border: 1px solid #e2e8f0;">
+        <div class="w3-theme-l5 w3-round-large" style="margin-top: auto; border: 1px solid var(--border-color);">
             <div class="w3-container w3-padding" style="display: flex; align-items: center; gap: 10px;">
                 <div
                     class="w3-circle w3-theme w3-center"

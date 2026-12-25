@@ -11,6 +11,10 @@
         <p class="w3-text-grey" style="margin:5px 0 0 0;">Create your primary administrative identity.</p>
     </div>
 
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+        {% include 'components/theme_switcher.html' %}
+    </div>
+
     <form method="post" class="w3-card-4 w3-white w3-round-large w3-margin-bottom" enctype="multipart/form-data">
         {% csrf_token %}
 
@@ -70,7 +74,7 @@
 </div>
 
 <style>
-    .w3-input:focus { border-bottom: 2px solid var(--theme-color) !important; outline: none; }
+    .w3-input:focus { border-bottom: 2px solid var(--accent) !important; outline: none; }
     label { font-size: 0.9em; font-weight: bold; display: block; margin-top: 10px; }
     .w3-badge { font-weight: normal; }
 
@@ -83,12 +87,12 @@
         top: 50%;
         transform: translateY(-50%);
         cursor: pointer;
-        color: #777;
+        color: var(--text-muted);
         z-index: 10;
         padding: 5px;
     }
     .toggle-password:hover {
-        color: var(--theme-color, #2196F3);
+        color: var(--accent);
     }
 </style>
 

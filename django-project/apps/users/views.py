@@ -9,9 +9,10 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.db.models import Q
 from django.db import transaction
 from django.contrib import messages
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
-from django.views.decorators.http import require_http_methods
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_http_methods, require_POST
 from django.views.decorators.cache import never_cache
 from django_ratelimit.decorators import ratelimit
 from django.conf import settings
@@ -45,7 +46,6 @@ class Login(LoginView):
         # Get the default context provided by LoginView
         context = super().get_context_data(**kwargs)
         context['title'] = 'Login'  # Add custom context
-        context['theme_color'] = 'w3-theme-blue.css'
         return context
 
     # redirect to page when login successful
@@ -81,6 +81,34 @@ def logout_view(request):
     logout(request)
     messages.success(request, 'You have successfully logged out')
     return redirect('users:login')
+
+
+@require_POST
+@ratelimit(key='header:X-Forwarded-For', rate=settings.RATE_LIMIT, block=True)
+def set_theme(request):
+    """Store the selected theme in the session and, for users, their profile."""
+    allowed_themes = {value for value, _label in models.Profile.COLOR_CHOICES}
+    theme = request.POST.get('theme')
+
+    if theme in allowed_themes:
+        request.session['theme_color'] = theme
+        if request.user.is_authenticated:
+            profile, _ = models.Profile.objects.get_or_create(user=request.user)
+            if profile.theme_color != theme:
+                profile.theme_color = theme
+                profile.save(update_fields=['theme_color'])
+    else:
+        messages.error(request, 'Invalid theme selection.')
+
+    next_url = request.POST.get('next', '')
+    if not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = reverse('users:home') if request.user.is_authenticated else reverse('users:login')
+
+    return redirect(next_url)
 
 
 @method_decorator(

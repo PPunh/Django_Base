@@ -3,7 +3,7 @@
     <div class="w3-responsive">
         <table class="w3-table w3-hoverable w3-striped">
             <thead class="w3-blue">
-                <tr style="border-bottom: 2px solid #f1f1f1; font-size: 0.85em;">
+                <tr style="border-bottom: 2px solid var(--border-color); font-size: 0.85em;">
                     <th class="w3-padding-16" width="60px">#</th>
                     {% for header in headers 
                         <th class="w3-padding-16">
@@ -15,7 +15,7 @@
             </thead>
             <tbody class="lao-noto w3-text-grey">
                 {% for item in table_items 
-                    <tr style="border-bottom: 1px solid #f9f9f9; cursor: pointer;"
+                    <tr style="border-bottom: 1px solid var(--border-color); cursor: pointer;"
                         class="row-link"
                         data-url="#">
                         <td class="w3-text-grey">{{ forloop.counter }}</td>

@@ -14,7 +14,7 @@
                         {% if field|widget_type != 'checkboxinput' %}
                             <div style="flex: 1; min-width: 150px; padding: 0 8px;">
                                 {% if field|widget_type != 'hiddeninput' %}
-                                    <label class="w3-small w3-text-grey" style="display: block; margin-bottom: 6px; font-weight: 700; color: #1e293b;">
+                                    <label class="w3-small w3-text-grey" style="display: block; margin-bottom: 6px; font-weight: 700; color: var(--text-main);">
                                         {{ field.label }}
                                         {% if field.field.required %}
                                             <span class="w3-text-red">*</span>
@@ -23,21 +23,21 @@
                                 {% endif %}
 
                                 {% if field|widget_type == 'textinput' %}
-                                    {{ field|add_class:'w3-input'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-input'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% elif field|widget_type == 'textarea' %}
-                                    {{ field|add_class:'w3-input'|attr:'rows:2'|attr:'style:border: 2px solid #e2e8f0; resize: vertical;' }}
+                                    {{ field|add_class:'w3-input'|attr:'rows:2'|attr:'style:border: 2px solid var(--border-color); resize: vertical;' }}
                                 {% elif field|widget_type == 'clearablefileinput' %}
-                                    {{ field|add_class:'w3-input'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-input'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% elif field|widget_type == 'dateinput' %}
-                                    {{ field|add_class:'w3-input'|attr:'type:date'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-input'|attr:'type:date'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% elif field|widget_type == 'datetimeinput' %}
-                                    {{ field|add_class:'w3-input'|attr:'type:datetime-local'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-input'|attr:'type:datetime-local'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% elif field|widget_type == 'selectdatewidget' %}
-                                    {{ field|add_class:'w3-select'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-select'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% elif field|widget_type == 'select' %}
-                                    {{ field|add_class:'w3-select'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-select'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% else %}
-                                    {{ field|add_class:'w3-input'|attr:'style:border: 2px solid #e2e8f0;' }}
+                                    {{ field|add_class:'w3-input'|attr:'style:border: 2px solid var(--border-color);' }}
                                 {% endif %}
 
                                 {% if field.errors %}

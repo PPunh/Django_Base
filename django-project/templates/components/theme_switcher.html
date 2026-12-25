@@ -1,0 +1,28 @@
+{% load i18n %}
+
+<form method="post" action="{% url 'users:set_theme' %}" class="theme-toggle-form">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if theme_name == 'dark' %}
+        <input type="hidden" name="theme" value="w3-theme-blue.css">
+    {% else %}
+        <input type="hidden" name="theme" value="w3-theme-dark.css">
+    {% endif %}
+
+    <button type="submit"
+            class="theme-toggle"
+            role="switch"
+            aria-checked="{% if theme_name == 'dark' %}true{% else %}false{% endif %}"
+            aria-label="{% trans 'Toggle dark mode' %}"
+            title="{% trans 'Toggle dark mode' %}">
+        <span class="theme-toggle-track">
+            <span class="theme-toggle-icon theme-toggle-sun">
+                <i class="fa-solid fa-sun"></i>
+            </span>
+            <span class="theme-toggle-icon theme-toggle-moon">
+                <i class="fa-solid fa-moon"></i>
+            </span>
+            <span class="theme-toggle-thumb"></span>
+        </span>
+    </button>
+</form>

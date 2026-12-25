@@ -88,32 +88,22 @@ class Profile(models.Model):
         ('lo', 'Lao'),
     ] # 'en' or 'lo' is the value stored in the databas not English or Lao
 
+    THEME_BLUE = 'w3-theme-blue.css'
+    THEME_DARK = 'w3-theme-dark.css'
+
     COLOR_CHOICES = [
-        ('w3-theme-blue.css', 'blue'),
-        ('w3-theme-light-blue.css', 'light blue'),
-        ('w3-theme-blue-grey.css', 'blue grey'),
-        ('w3-theme-red.css', 'red'),
-        ('w3-theme-brown.css', 'brown'),
-        ('w3-theme-cyan.css', 'cyan'),
-        ('w3-theme-grey.css', 'grey'),
-        ('w3-theme-dark-grey.css', 'dark grey'),
-        ('w3-theme-orange.css', 'orange'),
-        ('w3-theme-deep-orange.css', 'deep orange'),
-        ('w3-theme-purple.css', 'purple'),
-        ('w3-theme-deep-purple.css', 'deep purple'),
-        ('w3-theme-green.css', 'green'),
-        ('w3-theme-light-green.css', 'light green'),
-        ('w3-theme-indigo.css', 'indigo'),
-        ('w3-theme-khaki.css', 'khaki'),
-        ('w3-theme-lime.css', 'lime'),
-        ('w3-theme-pink.css', 'pink'),
-        ('w3-theme-teal.css', 'teal'),
-        ('w3-theme-yellow.css', 'yellow'),
+        (THEME_BLUE, 'Blue'),
+        (THEME_DARK, 'Dark'),
     ]
+
+    THEME_NAMES = {
+        THEME_BLUE: 'blue',
+        THEME_DARK: 'dark',
+    }
 
     # 1-to-1 relationship this Profile model to User model
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
-    theme_color = models.CharField(max_length=50, choices=COLOR_CHOICES, default='w3-theme-blue.css')
+    theme_color = models.CharField(max_length=50, choices=COLOR_CHOICES, default=THEME_BLUE)
     language = models.CharField(max_length=2, choices=LANGUAGE_CHOICES, default='en')
 
     def __str__(self):
